@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Thank you • LOOKA OUTFIT</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg"/>
+  <link rel="stylesheet" href="css/styles.css"/>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="index.html" class="brand"><img src="assets/logo.svg" alt="LOOKA OUTFIT logo"/> LOOKA OUTFIT</a>
+    </div>
+  </header>
+
+  <main class="container" style="padding:40px 0;text-align:center">
+    <h1>Thank you for your order!</h1>
+    <p id="order-id">Order ID: <strong>-</strong></p>
+    <p>We have received your order and will contact you shortly with shipping details.</p>
+    <a href="index.html" class="btn">Return to Home</a>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>© <span id="year"></span> LOOKA OUTFIT</div>
+    </div>
+  </footer>
+
+  <script>
+  // Show payment id from querystring if present
+  const params = new URLSearchParams(location.search);
+  const pid = params.get('pid');
+  if(pid){
+    document.getElementById('order-id').querySelector('strong').textContent = pid;
+  }
+  document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

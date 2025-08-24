@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 40">
+  <defs>
+    <linearGradient id="g" x1="0" x2="1">
+      <stop offset="0" stop-color="#f5c542"/>
+      <stop offset="1" stop-color="#ffd666"/>
+    </linearGradient>
+  </defs>
+  <rect width="180" height="40" rx="8" fill="#111"/>
+  <g transform="translate(8,6)">
+    <polygon points="8,20 16,8 24,20 32,8 40,20" fill="url(#g)"/>
+    <text x="52" y="20" font-family="Inter, Poppins, Arial" font-size="18" fill="#fff" font-weight="700">LOOKA OUTFIT</text>
+  </g>
+</svg>
