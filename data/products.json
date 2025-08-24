@@ -1,0 +1,97 @@
+[
+  {
+    "id": "stk-tee-black",
+    "slug": "classic-tee-black",
+    "title": "LOOKA OUTFIT Classic Tee \u2014 Black",
+    "price": 799,
+    "colors": [
+      "Black"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "image": "assets/placeholders/tee-black.svg",
+    "badge": "Bestseller",
+    "description": "240 GSM, 100% cotton, regular fit. Soft handfeel, pre-shrunk."
+  },
+  {
+    "id": "stk-tee-white",
+    "slug": "classic-tee-white",
+    "title": "LOOKA OUTFIT Classic Tee \u2014 White",
+    "price": 799,
+    "colors": [
+      "White"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "image": "assets/placeholders/tee-white.svg",
+    "badge": "New",
+    "description": "Crisp white premium cotton tee. Breathable and durable."
+  },
+  {
+    "id": "stk-tee-grey",
+    "slug": "classic-tee-grey",
+    "title": "LOOKA OUTFIT Classic Tee \u2014 Grey",
+    "price": 799,
+    "colors": [
+      "Grey"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "image": "assets/placeholders/tee-grey.svg",
+    "badge": "",
+    "description": "Versatile heather grey tee with a clean silhouette."
+  },
+  {
+    "id": "stk-tee-blue",
+    "slug": "classic-tee-blue",
+    "title": "LOOKA OUTFIT Classic Tee \u2014 Blue",
+    "price": 899,
+    "colors": [
+      "Blue"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "image": "assets/placeholders/tee-blue.svg",
+    "badge": "Limited",
+    "description": "Bold blue drop. Slightly heavier gsm for structure."
+  },
+  {
+    "id": "stk-tee-red",
+    "slug": "classic-tee-red",
+    "title": "LOOKA OUTFIT Classic Tee \u2014 Red",
+    "price": 899,
+    "colors": [
+      "Red"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "image": "assets/placeholders/tee-red.svg",
+    "badge": "Hot",
+    "description": "Statement red tee that pops. Soft and sturdy."
+  }
+]

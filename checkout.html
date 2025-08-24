@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Checkout • LOOKA OUTFIT</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg"/>
+  <link rel="stylesheet" href="css/styles.css"/>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="index.html" class="brand"><img src="assets/logo.svg" alt="LOOKA OUTFIT logo"/> LOOKA OUTFIT</a>
+    </div>
+  </header>
+
+  <main class="container" style="padding:40px 0">
+    <h1>Checkout</h1>
+    <div id="checkout-root"></div>
+
+    <div style="margin-top:18px">
+      <h3>Prepaid (Razorpay) — Demo</h3>
+      <p>This site uses a **client-side Razorpay Checkout** demo. For production you must create orders server-side and verify payments on the server.</p>
+      <p><strong>Test Key shown in the code below must be replaced by your own Test/Live key.</strong></p>
+      <button id="rzp-pay" class="btn">Pay with Razorpay</button>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>© <span id="year"></span> LOOKA OUTFIT</div>
+    </div>
+  </footer>
+
+  <!-- Razorpay checkout script (hosted) -->
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+  <script src="js/main.js"></script>
+  <script src="js/checkout.js"></script>
+
+  <script>
+  // Razorpay demo helper (client-side only)
+  document.getElementById('rzp-pay').addEventListener('click', async function (){ 
+    // Build order details using cart totals from checkout.js helpers
+    const subtotal = (function(){ try { return window.cartSubtotal ? window.cartSubtotal() : 0 } catch(e){ return 0 } })();
+    const shipping = subtotal>=999 ? 0 : 79;
+    const amount = (subtotal + shipping) * 100; // paise
+
+    if(amount <= 0){
+      alert('Your cart is empty.');
+      return;
+    }
+
+    const options = {
+      "key": "rzp_test_YourTestKeyHere", // << REPLACE with your Razorpay Test key
+      "amount": amount,
+      "currency": "INR",
+      "name": "LOOKA OUTFIT",
+      "description": "Order Payment",
+      "image": "assets/logo.svg",
+      "handler": function (response){
+        // response.razorpay_payment_id, razorpay_order_id, razorpay_signature (if server used)
+        // For production: verify signature server-side before confirming order.
+        alert('Payment successful. Payment ID: ' + response.razorpay_payment_id);
+        // Save/clear cart then redirect to thank-you page
+        localStorage.removeItem('LOOKA OUTFIT_cart');
+        window.location.href = 'thankyou.html?pid=' + response.razorpay_payment_id;
+      },
+      "prefill": {
+        "name": document.getElementById('name') ? document.getElementById('name').value : '',
+        "email": document.getElementById('email') ? document.getElementById('email').value : '',
+        "contact": document.getElementById('phone') ? document.getElementById('phone').value : ''
+      }
+    };
+    var rzp = new Razorpay(options);
+    rzp.open();
+  });
+  </script>
+</body>
+</html>
